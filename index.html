@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngữ Pháp Tiếng Anh – Đề 3 đến Đề 10 | Cao đẳng Cần Thơ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+            EG
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Trường Cao đẳng Cần Thơ
+              </span>
+              <span class="text-xs font-medium text-slate-500">
+                Môn: Ngữ pháp tiếng Anh • Thời gian: 50 phút
+              </span>
+            </div>
+            <h1 id="exam-title" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+              ĐỀ KIỂM TRA SỐ 3 – NGỮ PHÁP TIẾNG ANH
+            </h1>
+          </div>
+        </div>
+
+        <!-- Timer & Quick Actions -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div id="timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm">
+            <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 3"></path>
+            </svg>
+            <span id="timer-display">50:00</span>
+          </div>
+
+          <button id="toggle-reference-btn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer flex items-center gap-1.5">
+            <span>Sổ tay cấu trúc</span>
+          </button>
+
+          <button id="reset-exam-btn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer">
+            Làm lại đề
+          </button>
+
+          <button id="grade-exam-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+            Nộp bài &amp; Chấm điểm
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Selector Tabs (Exams 3 to 10) -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100">
+        <div id="exam-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar" role="tablist" aria-label="Chọn đề kiểm tra">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Toast / Notification Banner -->
+    <div id="notification-banner" class="hidden mb-5 p-4 rounded-2xl border text-sm font-medium flex items-center justify-between gap-3 transition-all">
+      <span id="notification-text"></span>
+      <button id="close-notification-btn" type="button" class="text-xs font-bold uppercase tracking-wide opacity-75 hover:opacity-100 cursor-pointer">Đóng</button>
+    </div>
+
+    <!-- Score Summary Card (Shown after grading) -->
+    <section id="score-card" class="hidden mb-6 bg-white rounded-2xl border border-indigo-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+            Kết quả bài làm
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-2">
+            Tổng điểm: <span id="total-score-text" class="text-indigo-600">0.0 / 10.0</span>
+          </h2>
+          <p id="score-feedback" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Part I (2.0đ)</div>
+            <div id="part1-score" class="text-base font-bold text-slate-800 mt-0.5">0.0 / 2.0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Part II (2.0đ)</div>
+            <div id="part2-score" class="text-base font-bold text-slate-800 mt-0.5">0.0 / 2.0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Part III (3.0đ)</div>
+            <div id="part3-score" class="text-base font-bold text-slate-800 mt-0.5">0.0 / 3.0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Part IV (3.0đ)</div>
+            <div id="part4-score" class="text-base font-bold text-slate-800 mt-0.5">0.0 / 3.0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grammar Reference Drawer / Panel -->
+    <section id="reference-panel" class="hidden mb-6 bg-amber-50/70 rounded-2xl border border-amber-200 p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-amber-950">Sổ tay cấu trúc Gerund, To-infinitive &amp; Bare infinitive</h2>
+          <p class="text-xs sm:text-sm text-amber-800">Tổng hợp các động từ và cấu trúc thường gặp trong Đề 3 đến Đề 10.</p>
+        </div>
+        <button id="close-reference-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 cursor-pointer">
+          Thu gọn
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="bg-white rounded-xl p-4 border border-amber-200/80">
+          <h3 class="font-bold text-indigo-700 mb-2">1. Nhóm đi với V-ing (Gerund)</h3>
+          <ul class="space-y-1.5 text-slate-700 text-xs sm:text-sm">
+            <li><strong>enjoy / admit / avoid / suggest / consider / deny / can't help / can't stand / stop</strong> (ngừng hẳn): + V-ing</li>
+            <li><strong>look forward to / be used to / be accustomed to</strong>: + V-ing (<em>to</em> là giới từ)</li>
+            <li><strong>remember / forget</strong> + V-ing: nhớ/quên việc đã xảy ra</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-amber-200/80">
+          <h3 class="font-bold text-emerald-700 mb-2">2. Nhóm đi với To V (To-infinitive)</h3>
+          <ul class="space-y-1.5 text-slate-700 text-xs sm:text-sm">
+            <li><strong>decide / expect / afford / refuse / offer / would prefer</strong>: + to V</li>
+            <li><strong>encourage / advise / ask / want / allow / remind / order / warn</strong> + O + to V</li>
+            <li><strong>too + adj + to V</strong>; bị động của make: <strong>be made + to V</strong></li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-amber-200/80">
+          <h3 class="font-bold text-rose-700 mb-2">3. Nhóm đi với Bare V (Nguyên mẫu)</h3>
+          <ul class="space-y-1.5 text-slate-700 text-xs sm:text-sm">
+            <li><strong>had better (not) + V</strong>; <strong>would rather + V</strong>; modal verbs (<strong>should, must</strong>...) + V</li>
+            <li><strong>make / let / have</strong> + O + V (chủ động)</li>
+            <li><strong>see / hear / watch</strong> + O + V (toàn bộ hành động) hoặc V-ing (đang diễn ra)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left / Center Question Sheet (9 cols on lg) -->
+      <div class="lg:col-span-9 space-y-6">
+        <!-- Exam Info Strip -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-xs sm:text-sm text-slate-600 space-y-0.5">
+            <div><strong class="text-slate-800">Lớp:</strong> Cao đẳng Tiếng Anh A, B, C</div>
+            <div><strong class="text-slate-800">Lưu ý:</strong> Thí sinh không được sử dụng tài liệu khi làm bài thực hành.</div>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="progress-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              Đã làm: 0 / 35 câu
+            </span>
+          </div>
+        </div>
+
+        <!-- PART I -->
+        <section id="part-1-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Phần I • Phrasal Verbs</span>
+              <h2 class="text-lg font-bold text-slate-900">PART I. Match the columns A with the columns B (2 marks)</h2>
+            </div>
+            <span id="part1-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">8 câu • 0.25đ/câu</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Match each sentence in Column A with the appropriate response in Column B.</p>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- Matching Interactive List -->
+            <div id="part1-items" class="xl:col-span-7 space-y-2.5"></div>
+
+            <!-- Column B Reference Box -->
+            <div class="xl:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 h-fit xl:sticky xl:top-24">
+              <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center justify-between">
+                <span>Column B</span>
+                <span class="text-xs font-normal text-slate-500">Chọn A–H cho từng câu</span>
+              </h3>
+              <ul id="part1-col-b" class="space-y-2 text-sm text-slate-700"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- PART II -->
+        <section id="part-2-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Phần II • Verb Forms</span>
+              <h2 class="text-lg font-bold text-slate-900">PART II. Complete the sentences (2 marks)</h2>
+            </div>
+            <span id="part2-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">8 câu • 0.25đ/câu</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Put the verbs in brackets into the correct form: Gerund (V-ing), To-infinitive (to V) or Bare infinitive (V).</p>
+
+          <div id="part2-items" class="space-y-3"></div>
+        </section>
+
+        <!-- PART III -->
+        <section id="part-3-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Phần III • Multiple Choice</span>
+              <h2 class="text-lg font-bold text-slate-900">PART III. Read the sentences. Choose the best answer A, B, C or D (3 marks)</h2>
+            </div>
+            <span id="part3-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">13 câu • ~0.23đ/câu</span>
+          </div>
+
+          <div id="part3-items" class="space-y-4"></div>
+        </section>
+
+        <!-- PART IV -->
+        <section id="part-4-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Phần IV • Sentence Transformation</span>
+              <h2 class="text-lg font-bold text-slate-900">PART IV. Make the sentences using the words in brackets (3 marks)</h2>
+            </div>
+            <span id="part4-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">6 câu • 0.5đ/câu</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Rewrite the following sentences without changing their meanings.</p>
+
+          <div id="part4-items" class="space-y-4"></div>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+          <p class="text-xs sm:text-sm text-slate-500">
+            Hoàn tất cả 35 câu rồi bấm <strong>Nộp bài &amp; Chấm điểm</strong> để xem đáp án và giải thích chi tiết.
+          </p>
+          <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+            <button id="bottom-reset-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+              Làm lại
+            </button>
+            <button id="bottom-grade-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+              Nộp bài &amp; Chấm điểm
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Navigator & Exam Notes (3 cols on lg) -->
+      <aside class="lg:col-span-3 space-y-5 lg:sticky lg:top-24">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Danh sách câu hỏi (1–35)</h3>
+            <span id="sidebar-exam-label" class="text-xs font-bold text-indigo-600">Đề số 3</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mb-3">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-600 inline-block"></span> Đã làm</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Đúng</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Sai</span>
+          </div>
+
+          <div id="question-navigator" class="grid grid-cols-7 gap-1.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Exam-Specific Notes Card -->
+        <div id="exam-notes-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-2">Lưu ý &amp; Điểm cần chú ý</h3>
+          <div id="exam-notes-content" class="text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      Ứng dụng luyện tập Ngữ pháp Tiếng Anh (Đề số 3 – Đề số 10) • Trường Cao đẳng Cần Thơ
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Complete dataset for Exams 3, 4, 5, 6, 8, 9, and 10.
+     * Note: Exam 7 is not present in the source prompt, so tabs cover Đề số 3 through Đề số 10 as provided.
+     */
+    const EXAMS_DATA = {
+      3: {
+        id: 3,
+        label: "Đề số 3",
+        title: "ĐỀ KIỂM TRA SỐ 3 – NGỮ PHÁP TIẾNG ANH",
+        notes: [
+          "Câu 15 (Part II): 'See + O + bare V' diễn tả nhìn thấy trọn vẹn hành động băng qua đường; nếu nhấn mạnh hành động đang diễn ra, có thể dùng V-ing.",
+          "Part II kết hợp đủ Gerund (V-ing), To-infinitive (to V) và Bare infinitive (V) với encourage, make, had better, would rather, see."
+        ],
+        part1: {
+          items: [
+            { num: 1, a: "I cannot solve this problem.", ans: "C", exp: "Figure it out: tìm ra lời giải / cách giải quyết." },
+            { num: 2, a: "The police are investigating the crime.", ans: "D", exp: "Look into it: điều tra vụ việc." },
+            { num: 3, a: "We don’t need to continue the meeting.", ans: "A", exp: "Call it off: hủy bỏ cuộc họp." },
+            { num: 4, a: "Please don’t stop working.", ans: "B", exp: "Carry on: tiếp tục làm việc." },
+            { num: 5, a: "Your car is blocking the entrance.", ans: "F", exp: "Move it away: di chuyển xe ra chỗ khác." },
+            { num: 6, a: "We have decided to postpone the wedding.", ans: "E", exp: "Put it off: hoãn lại." },
+            { num: 7, a: "The plane is going to leave soon.", ans: "G", exp: "Set off: khởi hành, lên đường." },
+            { num: 8, a: "The fire has started in the kitchen.", ans: "H", exp: "Put it out: dập tắt lửa." }
+          ],
+          colB: [
+            { key: "A", text: "Call it off." },
+            { key: "B", text: "Carry on." },
+            { key: "C", text: "Figure it out." },
+            { key: "D", text: "Look into it." },
+            { key: "E", text: "Put it off." },
+            { key: "F", text: "Move it away." },
+            { key: "G", text: "Set off." },
+            { key: "H", text: "Put it out." }
+          ]
+        },
+        part2: [
+          { num: 9, before: "My parents always encourage me", verb: "study", after: "harder.", accepted: ["to study"], exp: "Cấu trúc: encourage someone to do something (khuyến khích ai làm gì)." },
+          { num: 10, before: "The teacher made the students", verb: "rewrite", after: "their essays.", accepted: ["rewrite"], exp: "Cấu trúc chủ động: make someone do something + Bare V." },
+          { num: 11, before: "She is interested in", verb: "learn", after: "foreign languages.", accepted: ["learning"], exp: "Cấu trúc: be interested in + V-ing (thích thú/quan tâm đến việc gì)." },
+          { num: 12, before: "You had better", verb: "consult", after: "a doctor about your health.", accepted: ["consult"], exp: "Cấu trúc: had better + V nguyên mẫu (nên làm gì)." },
+          { num: 13, before: "I would rather", verb: "stay", after: "at home than go out tonight.", accepted: ["stay"], exp: "Cấu trúc: would rather + V + than + V (thích làm gì hơn làm gì)." },
+          { num: 14, before: "He admitted", verb: "take", after: "the money without permission.", accepted: ["taking"], exp: "Cấu trúc: admit + V-ing (thừa nhận đã làm gì)." },
+          { num: 15, before: "We saw the children", verb: "cross", after: "the street when the traffic light turned red.", accepted: ["cross", "crossing"], exp: "See someone do something (Bare V) nhấn mạnh trọn vẹn hành động (cũng chấp nhận crossing nếu xét hành động đang diễn ra)." },
+          { num: 16, before: "My sister expects", verb: "receive", after: "a scholarship next semester.", accepted: ["to receive"], exp: "Cấu trúc: expect + to V (mong đợi/hy vọng làm gì)." }
+        ],
+        part3: [
+          { num: 17, q: "We usually have lunch ______ noon.", opts: { A: "in", B: "on", C: "at", D: "by" }, ans: "C", exp: "Dùng giới từ 'at' trước mốc thời gian cụ thể như 'at noon' (vào buổi trưa)." },
+          { num: 18, q: "The cat was hiding ______ the table when I entered the room.", opts: { A: "among", B: "under", C: "between", D: "across" }, ans: "B", exp: "Con mèo trốn ở phía dưới gầm bàn: under the table." },
+          { num: 19, q: "You should ______ your mistakes if you want to improve your English.", opts: { A: "learn from", B: "look after", C: "turn down", D: "give away" }, ans: "A", exp: "Learn from mistakes: rút kinh nghiệm / học hỏi từ những lỗi sai." },
+          { num: 20, q: "The man ______ by the company last month is my uncle.", opts: { A: "employing", B: "employed", C: "employ", D: "employs" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ bị động bằng Past Participle 'employed' (người được tuyển dụng)." },
+          { num: 21, q: "The student ______ won the English competition received a scholarship.", opts: { A: "whose", B: "whom", C: "which", D: "who" }, ans: "D", exp: "Đại từ quan hệ chỉ người, làm chủ ngữ cho động từ 'won' là 'who'." },
+          { num: 22, q: "This is the restaurant ______ we had dinner last night.", opts: { A: "where", B: "who", C: "whose", D: "whom" }, ans: "A", exp: "Trạng từ quan hệ chỉ nơi chốn 'where' thay thế cho 'in that restaurant'." },
+          { num: 23, q: "The woman ______ to the manager is my new colleague.", opts: { A: "talking", B: "talked", C: "talks", D: "is talking" }, ans: "A", exp: "Rút gọn mệnh đề quan hệ chủ động bằng Present Participle 'talking' (người phụ nữ đang nói chuyện)." },
+          { num: 24, q: "The university ______ I graduated is famous for its English programme.", opts: { A: "who", B: "from which", C: "whose", D: "where" }, ans: "B", exp: "Cụm 'graduate from a university' -> dùng 'from which' (từ ngôi trường mà...)." },
+          { num: 25, q: "Linda said, “I don’t like this movie.”\nLinda said that she ______ that movie.", opts: { A: "doesn’t like", B: "didn’t like", C: "hadn’t liked", D: "won’t like" }, ans: "B", exp: "Câu tường thuật lùi thì từ Present Simple (don't like) về Past Simple (didn't like)." },
+          { num: 26, q: "He asked me, “Why are you laughing?”\nHe asked me why ______.", opts: { A: "was I laughing", B: "I am laughing", C: "I was laughing", D: "did I laugh" }, ans: "C", exp: "Câu hỏi gián tiếp không đảo ngữ và lùi thì: 'I was laughing'." },
+          { num: 27, q: "My mother told me, “Please remember to lock the door.”\nMy mother reminded me ______ the door.", opts: { A: "lock", B: "locking", C: "to lock", D: "locked" }, ans: "C", exp: "Cấu trúc: remind someone to do something (nhắc nhở ai làm gì)." },
+          { num: 28, q: "______ he was tired, he continued working until midnight.", opts: { A: "Because", B: "Despite", C: "Although", D: "Therefore" }, ans: "C", exp: "Although + mệnh đề (S + V) mang nghĩa 'mặc dù'. Despite đi với cụm danh từ/V-ing." },
+          { num: 29, q: "The box was ______ heavy that nobody could lift it.", opts: { A: "such", B: "so", C: "too", D: "enough" }, ans: "B", exp: "Cấu trúc mệnh đề chỉ kết quả: so + adjective + that + clause." }
+        ],
+        part4: [
+          {
+            num: 30,
+            orig: "The lecture was very boring. Several students fell asleep.",
+            hint: "so…that",
+            accepted: ["the lecture was so boring that several students fell asleep"],
+            model: "The lecture was so boring that several students fell asleep.",
+            exp: "Dùng 'so + adj (boring) + that + mệnh đề chỉ kết quả'."
+          },
+          {
+            num: 31,
+            orig: "Peter said, “I am going to visit my parents next week.”",
+            hint: "said that",
+            accepted: [
+              "peter said that he was going to visit his parents the following week",
+              "peter said that he was going to visit his parents the next week"
+            ],
+            model: "Peter said that he was going to visit his parents the following week.",
+            exp: "Đổi 'I' -> 'he', 'am going to' -> 'was going to', 'my' -> 'his', 'next week' -> 'the following week'."
+          },
+          {
+            num: 32,
+            orig: "He couldn’t attend the conference. He was ill.",
+            hint: "because of",
+            accepted: [
+              "he couldn't attend the conference because of his illness",
+              "he could not attend the conference because of his illness"
+            ],
+            model: "He couldn’t attend the conference because of his illness.",
+            exp: "Chuyển mệnh đề nguyên nhân 'He was ill' thành cụm danh từ 'his illness' sau 'because of'."
+          },
+          {
+            num: 33,
+            orig: "The woman is my English teacher. You were talking to her yesterday.",
+            hint: "whom",
+            accepted: [
+              "the woman whom you were talking to yesterday is my english teacher",
+              "the woman who you were talking to yesterday is my english teacher"
+            ],
+            model: "The woman whom you were talking to yesterday is my English teacher.",
+            exp: "Dùng đại từ quan hệ chỉ người làm tân ngữ 'whom' thay thế cho 'her'."
+          },
+          {
+            num: 34,
+            orig: "The students are very enthusiastic. They are participating in the volunteer programme.",
+            hint: "who",
+            accepted: [
+              "the students who are participating in the volunteer programme are very enthusiastic"
+            ],
+            model: "The students who are participating in the volunteer programme are very enthusiastic.",
+            exp: "Dùng đại từ quan hệ chỉ người làm chủ ngữ 'who' thay thế cho 'They'."
+          },
+          {
+            num: 35,
+            orig: "He wore a helmet. He wanted to protect his head.",
+            hint: "so as to",
+            accepted: [
+              "he wore a helmet so as to protect his head"
+            ],
+            model: "He wore a helmet so as to protect his head.",
+            exp: "Dùng 'so as to + V nguyên mẫu' để diễn đạt mục đích."
+          }
+        ]
+      },
+
+      4: {
+        id: 4,
+        label: "Đề số 4",
+        title: "ĐỀ KIỂM TRA SỐ 4 – NGỮ PHÁP TIẾNG ANH",
+        notes: [
+          "Câu 4 (Part I): 'Come over' trong đề gốc chưa thật sự sát với việc khách sắp đến; trong bài làm chấp nhận nối với G theo bản đáp án gốc.",
+          "Chú ý phân biệt 'too + adj + to V' (Part IV - Câu 30) và 'so + adj + that' (Part III - Câu 29)."
+        ],
+        part1: {
+          items: [
+            { num: 1, a: "Your car is running out of petrol.", ans: "C", exp: "Fill it up: đổ đầy xăng." },
+            { num: 2, a: "You borrowed my dictionary last week.", ans: "A", exp: "Bring it back: mang trả lại." },
+            { num: 3, a: "Your coat is on the chair.", ans: "B", exp: "Hang it up: treo áo khoác lên." },
+            { num: 4, a: "The guests will arrive soon.", ans: "G", exp: "Come over: ghé qua (theo bản đáp án gốc)." },
+            { num: 5, a: "You owe me fifty dollars.", ans: "D", exp: "Pay it back: trả lại tiền." },
+            { num: 6, a: "The computer isn’t working properly.", ans: "H", exp: "Find out what is wrong with it: tìm ra lỗi." },
+            { num: 7, a: "I bought a new jacket yesterday.", ans: "F", exp: "Try it on: mặc thử áo." },
+            { num: 8, a: "We need to arrange a meeting.", ans: "E", exp: "Set it up: sắp xếp, thiết lập." }
+          ],
+          colB: [
+            { key: "A", text: "Bring it back." },
+            { key: "B", text: "Hang it up." },
+            { key: "C", text: "Fill it up." },
+            { key: "D", text: "Pay it back." },
+            { key: "E", text: "Set it up." },
+            { key: "F", text: "Try it on." },
+            { key: "G", text: "Come over." },
+            { key: "H", text: "Find out what is wrong with it." }
+          ]
+        },
+        part2: [
+          { num: 9, before: "My father doesn’t let me", verb: "drive", after: "his new car.", accepted: ["drive"], exp: "Cấu trúc: let someone do something + Bare V (cho phép ai làm gì)." },
+          { num: 10, before: "She is looking forward to", verb: "meet", after: "her old classmates.", accepted: ["meeting"], exp: "Cấu trúc: look forward to + V-ing (mong đợi làm gì)." },
+          { num: 11, before: "The manager asked us", verb: "submit", after: "the report before Friday.", accepted: ["to submit"], exp: "Cấu trúc: ask someone to do something + to V (yêu cầu ai làm gì)." },
+          { num: 12, before: "You should", verb: "check", after: "your answers before handing in the test.", accepted: ["check"], exp: "Sau động từ khuyết thiếu 'should' là động từ nguyên mẫu không 'to'." },
+          { num: 13, before: "I can’t help", verb: "laugh", after: "whenever I watch that comedy.", accepted: ["laughing"], exp: "Cấu trúc: can't help + V-ing (không nhịn được cười/làm gì)." },
+          { num: 14, before: "The teacher encouraged the students", verb: "participate", after: "in the competition.", accepted: ["to participate"], exp: "Cấu trúc: encourage someone to do something + to V." },
+          { num: 15, before: "They decided", verb: "cancel", after: "the outdoor event because of the storm.", accepted: ["to cancel"], exp: "Cấu trúc: decide + to V (quyết định làm gì)." },
+          { num: 16, before: "I heard someone", verb: "knock", after: "on the door last night.", accepted: ["knock", "knocking"], exp: "Hear someone do something (Bare V) hoặc V-ing tùy mức độ diễn tả hành động." }
+        ],
+        part3: [
+          { num: 17, q: "The museum is closed ______ Mondays.", opts: { A: "at", B: "on", C: "in", D: "by" }, ans: "B", exp: "Dùng 'on' trước các ngày trong tuần: on Mondays." },
+          { num: 18, q: "There is a beautiful garden ______ the two buildings.", opts: { A: "among", B: "over", C: "between", D: "through" }, ans: "C", exp: "Dùng 'between' khi nói về vị trí ở giữa hai vật/hai tòa nhà." },
+          { num: 19, q: "The students must ______ their assignments before the deadline.", opts: { A: "hand in", B: "take after", C: "look up", D: "get over" }, ans: "A", exp: "Hand in: nộp bài tập." },
+          { num: 20, q: "The documents ______ from the office yesterday have not been found.", opts: { A: "stealing", B: "stole", C: "stolen", D: "steals" }, ans: "C", exp: "Rút gọn mệnh đề quan hệ bị động: 'stolen' (những tài liệu bị đánh cắp)." },
+          { num: 21, q: "The man ______ daughter studies abroad is our new neighbour.", opts: { A: "who", B: "whom", C: "whose", D: "which" }, ans: "C", exp: "Đại từ quan hệ chỉ sự sở hữu 'whose' (con gái của người đàn ông đó)." },
+          { num: 22, q: "I remember the village ______ my grandparents were born.", opts: { A: "which", B: "where", C: "who", D: "whose" }, ans: "B", exp: "Trạng từ quan hệ chỉ địa điểm 'where'." },
+          { num: 23, q: "The people ______ near the entrance are waiting for the director.", opts: { A: "standing", B: "stood", C: "stand", D: "are stood" }, ans: "A", exp: "Rút gọn mệnh đề quan hệ chủ động: 'standing' (những người đang đứng)." },
+          { num: 24, q: "The topic ______ we discussed yesterday was very interesting.", opts: { A: "about which", B: "which", C: "whom", D: "whose" }, ans: "B", exp: "'Discuss' là ngoại động từ không cần giới từ đi kèm -> dùng 'which'." },
+          { num: 25, q: "Jane said, “I visited my grandmother last weekend.”\nJane said that she ______ her grandmother the previous weekend.", opts: { A: "visits", B: "has visited", C: "had visited", D: "will visit" }, ans: "C", exp: "Lùi thì từ Past Simple (visited) sang Past Perfect (had visited)." },
+          { num: 26, q: "The teacher asked me, “Have you finished your homework?”\nThe teacher asked me if I ______ my homework.", opts: { A: "finish", B: "had finished", C: "have finished", D: "finished" }, ans: "B", exp: "Câu hỏi Yes/No gián tiếp dùng 'if/whether', trật tự xuôi và lùi thì Present Perfect -> Past Perfect (had finished)." },
+          { num: 27, q: "The policeman said to the driver, “Don’t park here.”\nThe policeman ordered the driver ______ there.", opts: { A: "not park", B: "not parking", C: "not to park", D: "didn’t park" }, ans: "C", exp: "Câu mệnh lệnh phủ định gián tiếp: order someone not to do something." },
+          { num: 28, q: "He didn’t go to work ______ he had a high fever.", opts: { A: "although", B: "because", C: "despite", D: "however" }, ans: "B", exp: "Because + mệnh đề chỉ nguyên nhân: vì anh ấy bị sốt cao." },
+          { num: 29, q: "The weather was ______ beautiful that we decided to go camping.", opts: { A: "such", B: "too", C: "so", D: "enough" }, ans: "C", exp: "Cấu trúc: so + adj (beautiful) + that + clause." }
+        ],
+        part4: [
+          {
+            num: 30,
+            orig: "The coffee was very hot. I couldn’t drink it.",
+            hint: "too…to",
+            accepted: [
+              "the coffee was too hot for me to drink",
+              "the coffee was too hot to drink"
+            ],
+            model: "The coffee was too hot for me to drink.",
+            exp: "Cấu trúc: S + be + too + adj + (for + O) + to V."
+          },
+          {
+            num: 31,
+            orig: "Mary said, “I have never travelled abroad.”",
+            hint: "said that",
+            accepted: [
+              "mary said that she had never travelled abroad",
+              "mary said that she had never traveled abroad"
+            ],
+            model: "Mary said that she had never travelled abroad.",
+            exp: "Lùi thì từ Present Perfect (have never travelled) về Past Perfect (had never travelled)."
+          },
+          {
+            num: 32,
+            orig: "They postponed the picnic. The bad weather caused it.",
+            hint: "because of",
+            accepted: [
+              "they postponed the picnic because of the bad weather"
+            ],
+            model: "They postponed the picnic because of the bad weather.",
+            exp: "Dùng 'because of + cụm danh từ (the bad weather)'."
+          },
+          {
+            num: 33,
+            orig: "The boy is my nephew. His father is a police officer.",
+            hint: "whose",
+            accepted: [
+              "the boy whose father is a police officer is my nephew"
+            ],
+            model: "The boy whose father is a police officer is my nephew.",
+            exp: "Dùng 'whose' thay cho 'His' để chỉ sự sở hữu."
+          },
+          {
+            num: 34,
+            orig: "The woman is a university professor. She gave us a lecture yesterday.",
+            hint: "who",
+            accepted: [
+              "the woman who gave us a lecture yesterday is a university professor"
+            ],
+            model: "The woman who gave us a lecture yesterday is a university professor.",
+            exp: "Dùng 'who' thay thế cho chủ ngữ chỉ người 'She'."
+          },
+          {
+            num: 35,
+            orig: "She spoke slowly. She wanted everyone to understand her.",
+            hint: "so that",
+            accepted: [
+              "she spoke slowly so that everyone could understand her"
+            ],
+            model: "She spoke slowly so that everyone could understand her.",
+            exp: "Mệnh đề chỉ mục đích: so that + S + could/would + V."
+          }
+        ]
+      },
+
+      5: {
+        id: 5,
+        label: "Đề số 5",
+        title: "ĐỀ KIỂM TRA SỐ 5 – NGỮ PHÁP TIẾNG ANH",
+        notes: [
+          "Lưu ý Câu 6 (Part I): Cụm 'Hold it on' trong đề gốc chưa thật sự phù hợp ngữ cảnh xe buýt đến gần nhà ga; hệ thống chấm theo đáp án E của đề gốc và có ghi chú để bạn đối chiếu.",
+          "Câu 15 (Part II): 'Stop talking' nghĩa là ngừng nói chuyện (khác với 'stop to talk' là dừng lại để nói chuyện)."
+        ],
+        part1: {
+          items: [
+            { num: 1, a: "The computer is frozen.", ans: "F", exp: "Get it working again: làm máy tính hoạt động trở lại." },
+            { num: 2, a: "Your guests are waiting outside.", ans: "C", exp: "Let them in: cho họ vào." },
+            { num: 3, a: "These toys are scattered everywhere.", ans: "A", exp: "Put them away: cất đồ chơi đi." },
+            { num: 4, a: "The old building is going to be demolished.", ans: "H", exp: "Pull it down: phá dỡ tòa nhà." },
+            { num: 5, a: "You should organise these documents.", ans: "D", exp: "Sort them out: sắp xếp, phân loại." },
+            { num: 6, a: "The bus is approaching the station.", ans: "E", exp: "Theo đáp án gốc là E (Hold it on), tuy nhiên ngữ cảnh câu này cần hiệu chỉnh lại ở đề thi gốc." },
+            { num: 7, a: "Your shoes are blocking the doorway.", ans: "G", exp: "Move them aside: dời giày sang một bên." },
+            { num: 8, a: "The situation is becoming difficult.", ans: "B", exp: "Shut it down (theo đáp án gốc)." }
+          ],
+          colB: [
+            { key: "A", text: "Put them away." },
+            { key: "B", text: "Shut it down." },
+            { key: "C", text: "Let them in." },
+            { key: "D", text: "Sort them out." },
+            { key: "E", text: "Hold it on." },
+            { key: "F", text: "Get it working again." },
+            { key: "G", text: "Move them aside." },
+            { key: "H", text: "Pull it down." }
+          ]
+        },
+        part2: [
+          { num: 9, before: "My parents expect me", verb: "get", after: "good results in the final examination.", accepted: ["to get"], exp: "Cấu trúc: expect someone to do something + to V." },
+          { num: 10, before: "She suggested", verb: "take", after: "a taxi to the airport.", accepted: ["taking"], exp: "Cấu trúc: suggest + V-ing (đề nghị làm gì)." },
+          { num: 11, before: "The teacher made him", verb: "apologise", after: "for his rude behaviour.", accepted: ["apologise", "apologize"], exp: "Cấu trúc: make someone do something + Bare V." },
+          { num: 12, before: "I am used to", verb: "get", after: "up early every morning.", accepted: ["getting"], exp: "Cấu trúc: be used to + V-ing (quen với việc gì)." },
+          { num: 13, before: "They decided", verb: "organise", after: "a charity event for poor children.", accepted: ["to organise", "to organize"], exp: "Cấu trúc: decide + to V (quyết định làm gì)." },
+          { num: 14, before: "You had better", verb: "not / spend", after: "too much money on unnecessary things.", accepted: ["not spend"], exp: "Cấu trúc phủ định: had better + not + V nguyên mẫu." },
+          { num: 15, before: "He stopped", verb: "talk", after: "when the principal entered the classroom.", accepted: ["talking"], exp: "Cấu trúc: stop + V-ing (ngừng hẳn hành động đang làm)." },
+          { num: 16, before: "We watched the sun", verb: "disappear", after: "behind the mountains.", accepted: ["disappear", "disappearing"], exp: "Watch someone/something + V hoặc V-ing." }
+        ],
+        part3: [
+          { num: 17, q: "The students have to submit their assignments ______ the end of this month.", opts: { A: "in", B: "at", C: "on", D: "during" }, ans: "B", exp: "Cụm cố định: at the end of + khoảng thời gian." },
+          { num: 18, q: "There is a small village ______ the foot of the mountain.", opts: { A: "at", B: "on", C: "in", D: "over" }, ans: "A", exp: "Cụm cố định: at the foot of the mountain (dưới chân núi)." },
+          { num: 19, q: "The plane was delayed, so we had to ______ our departure.", opts: { A: "put off", B: "take after", C: "look into", D: "bring about" }, ans: "A", exp: "Put off: hoãn lại (chuyến khởi hành)." },
+          { num: 20, q: "The information ______ in this report is extremely useful.", opts: { A: "containing", B: "contained", C: "contain", D: "contains" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ bị động: 'contained' (thông tin được chứa trong báo cáo)." },
+          { num: 21, q: "The student ______ essay received the highest mark is my classmate.", opts: { A: "who", B: "whom", C: "whose", D: "which" }, ans: "C", exp: "Sở hữu cách: 'whose essay' (bài luận của sinh viên đó)." },
+          { num: 22, q: "I will never forget the moment ______ I received my first scholarship.", opts: { A: "where", B: "when", C: "why", D: "which" }, ans: "B", exp: "Trạng từ quan hệ chỉ thời gian 'when' thay thế cho 'the moment'." },
+          { num: 23, q: "The man ______ the piano at the party is a professional musician.", opts: { A: "played", B: "playing", C: "plays", D: "is played" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ chủ động: 'playing' (người đang chơi đàn)." },
+          { num: 24, q: "The issue ______ we are concerned needs immediate attention.", opts: { A: "about which", B: "whom", C: "whose", D: "who" }, ans: "A", exp: "Cụm 'be concerned about something' -> dùng 'about which'." },
+          { num: 25, q: "Jack said, “I must finish this report today.”\nJack said that he ______ finish that report that day.", opts: { A: "must", B: "has to", C: "had to", D: "will have to" }, ans: "C", exp: "Trong câu gián tiếp, 'must' (chỉ sự bắt buộc/nhiệm vụ) thường đổi thành 'had to'." },
+          { num: 26, q: "The teacher asked me, “Who is responsible for this mistake?”\nThe teacher asked me who ______ responsible for that mistake.", opts: { A: "was", B: "is", C: "were", D: "has been" }, ans: "A", exp: "Câu hỏi gián tiếp lùi thì từ 'is' về 'was' (chủ ngữ ngôi thứ ba số ít 'who')." },
+          { num: 27, q: "My father said to me, “Don’t forget to turn off the lights.”\nMy father reminded me ______ the lights off.", opts: { A: "turn", B: "turning", C: "to turn", D: "turned" }, ans: "C", exp: "Cấu trúc: remind someone to do something." },
+          { num: 28, q: "______ he had little experience, he managed to complete the task successfully.", opts: { A: "Despite", B: "Because", C: "Although", D: "Therefore" }, ans: "C", exp: "Although + mệnh đề (he had little experience) mang nghĩa nhượng bộ 'mặc dù'." },
+          { num: 29, q: "The lecture was ______ informative that all the students took notes carefully.", opts: { A: "such", B: "so", C: "too", D: "enough" }, ans: "B", exp: "Cấu trúc: so + adj (informative) + that + clause." }
+        ],
+        part4: [
+          {
+            num: 30,
+            orig: "The coffee was very strong. I couldn’t drink it.",
+            hint: "too…to",
+            accepted: [
+              "the coffee was too strong for me to drink",
+              "the coffee was too strong to drink"
+            ],
+            model: "The coffee was too strong for me to drink.",
+            exp: "Cấu trúc: too + adj + (for + O) + to V."
+          },
+          {
+            num: 31,
+            orig: "He said, “I have been working here for five years.”",
+            hint: "said that",
+            accepted: [
+              "he said that he had been working there for five years"
+            ],
+            model: "He said that he had been working there for five years.",
+            exp: "Lùi thì Present Perfect Continuous -> Past Perfect Continuous (had been working), đổi 'here' -> 'there'."
+          },
+          {
+            num: 32,
+            orig: "The flight was cancelled. There was a technical problem.",
+            hint: "because of",
+            accepted: [
+              "the flight was cancelled because of a technical problem",
+              "the flight was canceled because of a technical problem"
+            ],
+            model: "The flight was cancelled because of a technical problem.",
+            exp: "Dùng 'because of + cụm danh từ (a technical problem)'."
+          },
+          {
+            num: 33,
+            orig: "The woman is a famous journalist. I spoke to her at the conference.",
+            hint: "to whom",
+            accepted: [
+              "the woman to whom i spoke at the conference is a famous journalist"
+            ],
+            model: "The woman to whom I spoke at the conference is a famous journalist.",
+            exp: "Giới từ 'to' đưa lên trước đại từ quan hệ chỉ người làm tân ngữ -> 'to whom'."
+          },
+          {
+            num: 34,
+            orig: "The employees are attending the training course. They work in the marketing department.",
+            hint: "who",
+            accepted: [
+              "the employees who work in the marketing department are attending the training course"
+            ],
+            model: "The employees who work in the marketing department are attending the training course.",
+            exp: "Dùng 'who' thay thế cho chủ ngữ chỉ người 'They'."
+          },
+          {
+            num: 35,
+            orig: "She wore comfortable shoes. She wanted to walk a long distance.",
+            hint: "so that",
+            accepted: [
+              "she wore comfortable shoes so that she could walk a long distance"
+            ],
+            model: "She wore comfortable shoes so that she could walk a long distance.",
+            exp: "Mệnh đề chỉ mục đích với 'so that + S + could + V'."
+          }
+        ]
+      },
+
+      6: {
+        id: 6,
+        label: "Đề số 6",
+        title: "ĐỀ KIỂM TRA SỐ 6 – NGỮ PHÁP TIẾNG ANH",
+        notes: [
+          "Chú ý phân biệt 'so + adj + that' (Câu 29 Part III & Câu 30 Part IV) với 'such + (a/an) + adj + noun + that'.",
+          "Câu 24 (Part III): 'talk about something' -> 'about which'."
+        ],
+        part1: {
+          items: [
+            { num: 1, a: "The printer has stopped working.", ans: "E", exp: "Figure out what is wrong: tìm ra vấn đề trục trặc." },
+            { num: 2, a: "We need to postpone the appointment.", ans: "C", exp: "Put it off: hoãn cuộc hẹn." },
+            { num: 3, a: "Your computer contains important files.", ans: "A", exp: "Back it up: sao lưu dữ liệu." },
+            { num: 4, a: "The children are behaving badly.", ans: "H", exp: "Calm them down: làm họ bình tĩnh lại." },
+            { num: 5, a: "You should keep some money for emergencies.", ans: "D", exp: "Set it aside: để dành, gạt sang một bên." },
+            { num: 6, a: "The customer wants to speak to the manager.", ans: "G", exp: "Put him through: nối máy điện thoại cho anh ấy." },
+            { num: 7, a: "This old clock is broken.", ans: "F", exp: "Take it apart: tháo rời các bộ phận." },
+            { num: 8, a: "We need to examine how this device works.", ans: "B", exp: "Sort it out: làm rõ, giải quyết." }
+          ],
+          colB: [
+            { key: "A", text: "Back it up." },
+            { key: "B", text: "Sort it out." },
+            { key: "C", text: "Put it off." },
+            { key: "D", text: "Set it aside." },
+            { key: "E", text: "Figure out what is wrong." },
+            { key: "F", text: "Take it apart." },
+            { key: "G", text: "Put him through." },
+            { key: "H", text: "Calm them down." }
+          ]
+        },
+        part2: [
+          { num: 9, before: "The doctor advised him", verb: "exercise", after: "regularly to improve his health.", accepted: ["to exercise"], exp: "Cấu trúc: advise someone to do something + to V." },
+          { num: 10, before: "I can’t afford", verb: "buy", after: "a new laptop at the moment.", accepted: ["to buy"], exp: "Cấu trúc: afford + to V (đủ khả năng chi trả/làm gì)." },
+          { num: 11, before: "My sister enjoys", verb: "cook", after: "traditional Vietnamese dishes.", accepted: ["cooking"], exp: "Cấu trúc: enjoy + V-ing (thích thú làm gì)." },
+          { num: 12, before: "The teacher let the students", verb: "use", after: "their dictionaries during the activity.", accepted: ["use"], exp: "Cấu trúc: let someone do something + Bare V." },
+          { num: 13, before: "He is too young", verb: "drive", after: "a car.", accepted: ["to drive"], exp: "Cấu trúc: too + adj + to V (quá... để làm gì)." },
+          { num: 14, before: "She denied", verb: "cheat", after: "during the examination.", accepted: ["cheating"], exp: "Cấu trúc: deny + V-ing (phủ nhận đã làm gì)." },
+          { num: 15, before: "You should avoid", verb: "make", after: "the same mistake again.", accepted: ["making"], exp: "Cấu trúc: avoid + V-ing (tránh làm gì)." },
+          { num: 16, before: "We heard the manager", verb: "announce", after: "the results of the competition.", accepted: ["announce", "announcing"], exp: "Hear someone + V hoặc V-ing." }
+        ],
+        part3: [
+          { num: 17, q: "The conference will take place ______ December.", opts: { A: "on", B: "at", C: "in", D: "by" }, ans: "C", exp: "Dùng giới từ 'in' trước tháng: in December." },
+          { num: 18, q: "The plane flew ______ the mountains before landing at the airport.", opts: { A: "through", B: "above", C: "between", D: "under" }, ans: "B", exp: "Máy bay bay phía trên dãy núi: flew above the mountains." },
+          { num: 19, q: "The company decided to ______ a new branch in the city centre.", opts: { A: "set up", B: "take off", C: "give in", D: "look after" }, ans: "A", exp: "Set up: thành lập, mở (chi nhánh mới)." },
+          { num: 20, q: "The novel ______ by the young writer became a bestseller.", opts: { A: "writing", B: "wrote", C: "written", D: "writes" }, ans: "C", exp: "Rút gọn mệnh đề quan hệ bị động: 'written' (cuốn tiểu thuyết được viết bởi...)." },
+          { num: 21, q: "The woman ______ you met at the reception is our new director.", opts: { A: "whose", B: "whom", C: "which", D: "where" }, ans: "B", exp: "Đại từ quan hệ chỉ người làm tân ngữ là 'whom' (người phụ nữ mà bạn đã gặp)." },
+          { num: 22, q: "This is the reason ______ she decided to change her job.", opts: { A: "where", B: "when", C: "why", D: "whom" }, ans: "C", exp: "Cụm cố định: the reason why + mệnh đề (lý do tại sao)." },
+          { num: 23, q: "The students ______ by the school will receive free accommodation.", opts: { A: "selecting", B: "selected", C: "select", D: "are selecting" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ bị động: 'selected' (những sinh viên được nhà trường chọn)." },
+          { num: 24, q: "The problem ______ we talked yesterday has finally been solved.", opts: { A: "about which", B: "who", C: "whose", D: "where" }, ans: "A", exp: "'Talk about something' -> dùng 'about which' cho vật/vấn đề." },
+          { num: 25, q: "Peter said, “I will call you when I arrive.”\nPeter said that he ______ me when he arrived.", opts: { A: "will call", B: "would call", C: "calls", D: "has called" }, ans: "B", exp: "Lùi thì từ 'will call' sang 'would call'." },
+          { num: 26, q: "The woman asked me, “How much does this dress cost?”\nThe woman asked me how much that dress ______.", opts: { A: "does cost", B: "did cost", C: "cost", D: "costs" }, ans: "C", exp: "Câu hỏi gián tiếp lùi thì Present Simple (cost) về Past Simple (cost - quá khứ đơn của cost là cost)." },
+          { num: 27, q: "The police officer said to the driver, “Show me your driving licence.”\nThe police officer ordered the driver ______ his driving licence.", opts: { A: "showing", B: "show", C: "to show", D: " showed".trim() }, ans: "C", exp: "Cấu trúc: order someone to do something." },
+          { num: 28, q: "She didn’t attend the party ______ she had to prepare for an important examination.", opts: { A: "although", B: "because", C: "despite", D: "however" }, ans: "B", exp: "Because + mệnh đề chỉ lý do/nguyên nhân." },
+          { num: 29, q: "The music was ______ loud that we couldn’t hear each other.", opts: { A: "such", B: "enough", C: "too", D: "so" }, ans: "D", exp: "Cấu trúc: so + adj (loud) + that + clause." }
+        ],
+        part4: [
+          {
+            num: 30,
+            orig: "The suitcase was extremely heavy. The old man couldn’t lift it.",
+            hint: "so…that",
+            accepted: [
+              "the suitcase was so heavy that the old man couldn't lift it",
+              "the suitcase was so heavy that the old man could not lift it"
+            ],
+            model: "The suitcase was so heavy that the old man couldn’t lift it.",
+            exp: "Dùng 'so + adj (heavy) + that + mệnh đề chỉ kết quả'."
+          },
+          {
+            num: 31,
+            orig: "Helen said, “I haven’t received the email yet.”",
+            hint: "said that",
+            accepted: [
+              "helen said that she hadn't received the email yet",
+              "helen said that she had not received the email yet"
+            ],
+            model: "Helen said that she hadn’t received the email yet.",
+            exp: "Lùi thì từ Present Perfect (haven't received) sang Past Perfect (hadn't received)."
+          },
+          {
+            num: 32,
+            orig: "They couldn’t enter the building. The security rules prevented them.",
+            hint: "because of",
+            accepted: [
+              "they couldn't enter the building because of the security rules",
+              "they could not enter the building because of the security rules"
+            ],
+            model: "They couldn’t enter the building because of the security rules.",
+            exp: "Dùng 'because of + cụm danh từ (the security rules)'."
+          },
+          {
+            num: 33,
+            orig: "The man is my former teacher. I borrowed a dictionary from him.",
+            hint: "from whom",
+            accepted: [
+              "the man from whom i borrowed a dictionary is my former teacher"
+            ],
+            model: "The man from whom I borrowed a dictionary is my former teacher.",
+            exp: "Giới từ 'from' đặt trước 'whom' thay thế cho 'him'."
+          },
+          {
+            num: 34,
+            orig: "The girl is a talented musician. She won the first prize in the competition.",
+            hint: "who",
+            accepted: [
+              "the girl who won the first prize in the competition is a talented musician"
+            ],
+            model: "The girl who won the first prize in the competition is a talented musician.",
+            exp: "Dùng 'who' thay thế cho chủ ngữ chỉ người 'She'."
+          },
+          {
+            num: 35,
+            orig: "He took a map with him. He didn’t want to get lost.",
+            hint: "so as not to",
+            accepted: [
+              "he took a map with him so as not to get lost"
+            ],
+            model: "He took a map with him so as not to get lost.",
+            exp: "Mệnh đề mục đích phủ định: so as not to + V nguyên mẫu."
+          }
+        ]
+      },
+
+      8: {
+        id: 8,
+        label: "Đề số 8",
+        title: "ĐỀ KIỂM TRA SỐ 8 – NGỮ PHÁP TIẾNG ANH",
+        notes: [
+          "Lưu ý Câu 5 (Part I): Ở đề gốc câu 5 ('The workers have finished painting the room.') thiếu phương án khớp hoàn toàn trong Column B; giao diện hiển thị gợi ý sửa để bạn tham khảo.",
+          "Câu 13 (Part II): 'Remember meeting' = nhớ đã từng gặp ai trong quá khứ."
+        ],
+        part1: {
+          items: [
+            { num: 1, a: "The meeting has lasted for three hours.", ans: "D", exp: "Wrap it up: kết thúc, tóm gọn cuộc họp." },
+            { num: 2, a: "You should examine this contract carefully.", ans: "A", exp: "Look it over: xem xét, rà soát kỹ hợp đồng." },
+            { num: 3, a: "Your little sister is making too much noise.", ans: "G", exp: "Speak to her: nói chuyện/nhắc nhở cô ấy." },
+            { num: 4, a: "We need a new idea for the project.", ans: "C", exp: "Come up with it: nghĩ ra ý tưởng." },
+            { num: 5, a: "The workers have finished painting the room.", ans: "E", exp: "Lưu ý: Đề gốc chưa có đáp án chuẩn khớp câu này (gợi ý thay câu gốc bằng 'You need to assemble this new bookshelf' -> E. Put it together)." },
+            { num: 6, a: "These instructions are difficult to understand.", ans: "H", exp: "Make sense of them: hiểu được ý nghĩa của chúng." },
+            { num: 7, a: "You have completed your assignment.", ans: "F", exp: "Turn it in: nộp bài làm." },
+            { num: 8, a: "Your colleague is behaving rudely.", ans: "B", exp: "Cut it out: chấm dứt hành động đó." }
+          ],
+          colB: [
+            { key: "A", text: "Look it over." },
+            { key: "B", text: "Cut it out." },
+            { key: "C", text: "Come up with it." },
+            { key: "D", text: "Wrap it up." },
+            { key: "E", text: "Put it together." },
+            { key: "F", text: "Turn it in." },
+            { key: "G", text: "Speak to her." },
+            { key: "H", text: "Make sense of them." }
+          ]
+        },
+        part2: [
+          { num: 9, before: "The students were allowed", verb: "use", after: "their phones after the examination.", accepted: ["to use"], exp: "Bị động của 'allow someone to do something' -> be allowed to do something." },
+          { num: 10, before: "She admitted", verb: "forget", after: "to send the important email.", accepted: ["forgetting"], exp: "Cấu trúc: admit + V-ing (thừa nhận đã làm gì)." },
+          { num: 11, before: "My parents would rather", verb: "stay", after: "at home than go to a crowded restaurant.", accepted: ["stay"], exp: "Cấu trúc: would rather + V nguyên mẫu." },
+          { num: 12, before: "The teacher encouraged us", verb: "speak", after: "English during the discussion.", accepted: ["to speak"], exp: "Cấu trúc: encourage someone to do something + to V." },
+          { num: 13, before: "I remember", verb: "meet", after: "him at a conference several years ago.", accepted: ["meeting"], exp: "Remember + V-ing: nhớ đã gặp ai trong quá khứ." },
+          { num: 14, before: "The coach made the players", verb: "run", after: "around the field five times.", accepted: ["run"], exp: "Cấu trúc chủ động: make someone do something + Bare V." },
+          { num: 15, before: "He refused", verb: "answer", after: "the journalist’s questions.", accepted: ["to answer"], exp: "Cấu trúc: refuse + to V (từ chối làm gì)." },
+          { num: 16, before: "We are looking forward to", verb: "celebrate", after: "our graduation.", accepted: ["celebrating"], exp: "Cấu trúc: look forward to + V-ing." }
+        ],
+        part3: [
+          { num: 17, q: "The library is open ______ 8 a.m. to 5 p.m. on weekdays.", opts: { A: "from", B: "since", C: "during", D: "by" }, ans: "A", exp: "Cấu trúc chỉ khung giờ: from ... to ... (từ 8 giờ sáng đến 5 giờ chiều)." },
+          { num: 18, q: "The children ran ______ the tunnel to reach the other side.", opts: { A: "between", B: "through", C: "above", D: "beside" }, ans: "B", exp: "Chạy xuyên qua đường hầm: ran through the tunnel." },
+          { num: 19, q: "The students need to ______ the new vocabulary before the examination.", opts: { A: "go over", B: "take after", C: "put away", D: "get off" }, ans: "A", exp: "Go over: ôn lại, xem xét lại từ vựng." },
+          { num: 20, q: "The bridge ______ by local engineers was completed last year.", opts: { A: "designing", B: "designed", C: "designs", D: "design" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ bị động: 'designed' (cây cầu được thiết kế bởi...)." },
+          { num: 21, q: "The woman ______ car was stolen reported the incident to the police.", opts: { A: "whom", B: "who", C: "whose", D: "which" }, ans: "C", exp: "Sở hữu cách: 'whose car' (chiếc xe của người phụ nữ đó)." },
+          { num: 22, q: "That was the restaurant ______ we celebrated our anniversary.", opts: { A: "which", B: "where", C: "whom", D: "whose" }, ans: "B", exp: "Trạng từ quan hệ chỉ địa điểm 'where'." },
+          { num: 23, q: "The man ______ near the entrance is waiting for his daughter.", opts: { A: "stood", B: "standing", C: "stands", D: "is stood" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ chủ động: 'standing' (người đàn ông đang đứng)." },
+          { num: 24, q: "The matter ______ the committee is responsible must be discussed immediately.", opts: { A: "for which", B: "whom", C: "whose", D: "who" }, ans: "A", exp: "Cụm 'be responsible for something' -> dùng 'for which'." },
+          { num: 25, q: "Peter said, “I was watching television when you called.”\nPeter said that he ______ television when I called.", opts: { A: "is watching", B: "has watched", C: "had been watching", D: "watches" }, ans: "C", exp: "Lùi thì từ Past Continuous (was watching) sang Past Perfect Continuous (had been watching)." },
+          { num: 26, q: "The tourist asked me, “How can I get to the nearest railway station?”\nThe tourist asked me how ______ to the nearest railway station.", opts: { A: "can he get", B: "he could get", C: "could he get", D: "he can get" }, ans: "B", exp: "Câu hỏi gián tiếp không đảo ngữ và đổi 'can' -> 'could': 'he could get'." },
+          { num: 27, q: "The mother said to her son, “Don’t touch the hot pan.”\nThe mother warned her son ______ the hot pan.", opts: { A: "not touch", B: "not touching", C: "not to touch", D: "didn’t touch" }, ans: "C", exp: "Cấu trúc: warn someone not to do something (cảnh báo ai không làm gì)." },
+          { num: 28, q: "You won’t improve your pronunciation ______ you practise speaking regularly.", opts: { A: "unless", B: "because", C: "although", D: "despite" }, ans: "A", exp: "Unless mang nghĩa 'trừ khi' (= if ... not)." },
+          { num: 29, q: "The instructions were ______ complicated that nobody could understand them.", opts: { A: "such", B: "too", C: "so", D: "enough" }, ans: "C", exp: "Cấu trúc: so + adj (complicated) + that + clause." }
+        ],
+        part4: [
+          {
+            num: 30,
+            orig: "The lecture was very long. Some students left before it ended.",
+            hint: "so…that",
+            accepted: [
+              "the lecture was so long that some students left before it ended"
+            ],
+            model: "The lecture was so long that some students left before it ended.",
+            exp: "Dùng 'so + adj (long) + that + mệnh đề chỉ kết quả'."
+          },
+          {
+            num: 31,
+            orig: "Laura said, “I will have completed the course by June.”",
+            hint: "said that",
+            accepted: [
+              "laura said that she would have completed the course by june"
+            ],
+            model: "Laura said that she would have completed the course by June.",
+            exp: "Đổi 'will have completed' -> 'would have completed', 'I' -> 'she'."
+          },
+          {
+            num: 32,
+            orig: "He was unable to sleep. The loud noise disturbed him.",
+            hint: "because of",
+            accepted: [
+              "he was unable to sleep because of the loud noise"
+            ],
+            model: "He was unable to sleep because of the loud noise.",
+            exp: "Dùng 'because of + cụm danh từ (the loud noise)'."
+          },
+          {
+            num: 33,
+            orig: "The manager is very experienced. I discussed the new project with him.",
+            hint: "with whom",
+            accepted: [
+              "the manager with whom i discussed the new project is very experienced"
+            ],
+            model: "The manager with whom I discussed the new project is very experienced.",
+            exp: "Giới từ 'with' đưa lên trước 'whom' thay thế cho 'him'."
+          },
+          {
+            num: 34,
+            orig: "The children are playing in the playground. They attend the same primary school.",
+            hint: "who",
+            accepted: [
+              "the children who attend the same primary school are playing in the playground"
+            ],
+            model: "The children who attend the same primary school are playing in the playground.",
+            exp: "Dùng 'who' thay thế cho chủ ngữ chỉ người 'They'."
+          },
+          {
+            num: 35,
+            orig: "She took an English course. She wanted to improve her communication skills.",
+            hint: "in order to",
+            accepted: [
+              "she took an english course in order to improve her communication skills"
+            ],
+            model: "She took an English course in order to improve her communication skills.",
+            exp: "Cụm từ chỉ mục đích: in order to + V nguyên mẫu."
+          }
+        ]
+      },
+
+      9: {
+        id: 9,
+        label: "Đề số 9",
+        title: "ĐỀ KIỂM TRA SỐ 9 – NGỮ PHÁP TIẾNG ANH",
+        notes: [
+          "Câu 9 (Part II): Bị động của 'make someone do something' là 'be made to do something' -> 'were made to clean'.",
+          "Câu 30 (Part IV): Dùng cấu trúc 'such + (a/an) + adj + noun + that' -> 'such a slippery road that...'."
+        ],
+        part1: {
+          items: [
+            { num: 1, a: "The teacher wants everyone to participate in the activity.", ans: "C", exp: "Join in: tham gia vào hoạt động." },
+            { num: 2, a: "Your application is incomplete.", ans: "E", exp: "Fill it in: điền đầy đủ thông tin vào đơn." },
+            { num: 3, a: "The deadline has been changed to an earlier date.", ans: "A", exp: "Bring it forward: dời lịch/hạn chót lên sớm hơn." },
+            { num: 4, a: "The manager needs to examine the proposal.", ans: "H", exp: "Go through it: xem xét, đọc kỹ đề xuất." },
+            { num: 5, a: "You accidentally damaged your friend’s bicycle.", ans: "D", exp: "Make it up: đền bù/khắc phục thiệt hại." },
+            { num: 6, a: "The students have invented an excuse for being late.", ans: "F", exp: "Make it up to him: chuộc lỗi/bù đắp cho anh ấy (theo đáp án gốc)." },
+            { num: 7, a: "The company wants to investigate the complaint.", ans: "G", exp: "Look into it: điều tra khiếu nại." },
+            { num: 8, a: "Your friend is upset because you forgot his birthday.", ans: "B", exp: "Look it through (theo đáp án gốc)." }
+          ],
+          colB: [
+            { key: "A", text: "Bring it forward." },
+            { key: "B", text: "Look it through." },
+            { key: "C", text: "Join in." },
+            { key: "D", text: "Make it up." },
+            { key: "E", text: "Fill it in." },
+            { key: "F", text: "Make it up to him." },
+            { key: "G", text: "Look into it." },
+            { key: "H", text: "Go through it." }
+          ]
+        },
+        part2: [
+          { num: 9, before: "The children were made", verb: "clean", after: "their classroom after school.", accepted: ["to clean"], exp: "Bị động của 'make': be made + to V -> were made to clean." },
+          { num: 10, before: "He suggested", verb: "go", after: "to the countryside for the weekend.", accepted: ["going"], exp: "Cấu trúc: suggest + V-ing." },
+          { num: 11, before: "My parents want me", verb: "become", after: "a successful English teacher.", accepted: ["to become"], exp: "Cấu trúc: want someone to do something + to V." },
+          { num: 12, before: "You had better", verb: "not / tell", after: "anyone about this secret.", accepted: ["not tell"], exp: "Cấu trúc: had better + not + V nguyên mẫu." },
+          { num: 13, before: "I clearly remember", verb: "lock", after: "the door before leaving the house.", accepted: ["locking"], exp: "Remember + V-ing: nhớ rõ đã khóa cửa trước khi rời nhà." },
+          { num: 14, before: "She was too tired", verb: "continue", after: "working.", accepted: ["to continue"], exp: "Cấu trúc: too + adj + to V." },
+          { num: 15, before: "The students saw the principal", verb: "enter", after: "the examination room.", accepted: ["enter", "entering"], exp: "See someone + V hoặc V-ing." },
+          { num: 16, before: "He is considering", verb: "accept", after: "the job offer from an international company.", accepted: ["accepting"], exp: "Cấu trúc: consider + V-ing (cân nhắc làm gì)." }
+        ],
+        part3: [
+          { num: 17, q: "The students usually have a short break ______ lunchtime.", opts: { A: "in", B: "at", C: "on", D: "since" }, ans: "B", exp: "Dùng 'at' trước lunchtime: at lunchtime." },
+          { num: 18, q: "The restaurant is situated ______ the river, offering a beautiful view.", opts: { A: "along", B: "among", C: "under", D: "between" }, ans: "A", exp: "Nằm dọc theo con sông: situated along the river." },
+          { num: 19, q: "We need to ______ the meeting until everyone arrives.", opts: { A: "call off", B: "put off", C: "take off", D: "give off" }, ans: "B", exp: "Put off: hoãn cuộc họp cho đến khi mọi người tới." },
+          { num: 20, q: "The photographs ______ during the school trip will be displayed next week.", opts: { A: "taking", B: "took", C: "taken", D: "take" }, ans: "C", exp: "Rút gọn mệnh đề quan hệ bị động: 'taken' (những bức ảnh được chụp)." },
+          { num: 21, q: "The student ______ I lent my notes has returned them.", opts: { A: "to whom", B: "whose", C: "which", D: "where" }, ans: "A", exp: "Cụm 'lend something to someone' -> 'to whom'." },
+          { num: 22, q: "Do you know the reason ______ the train was delayed?", opts: { A: "where", B: "when", C: "why", D: "whom" }, ans: "C", exp: "Cụm cố định: the reason why + mệnh đề." },
+          { num: 23, q: "The man ______ the newspaper near the entrance is my grandfather.", opts: { A: "reading", B: "read", C: "reads", D: "is read" }, ans: "A", exp: "Rút gọn mệnh đề quan hệ chủ động: 'reading' (người đang đọc báo)." },
+          { num: 24, q: "The subject ______ we are interested is environmental protection.", opts: { A: "in which", B: "whose", C: "whom", D: "who" }, ans: "A", exp: "Cụm 'be interested in something' -> dùng 'in which'." },
+          { num: 25, q: "Susan said, “I cannot attend the meeting today.”\nSusan said that she ______ attend the meeting that day.", opts: { A: "cannot", B: "couldn’t", C: "won’t", D: "doesn’t" }, ans: "B", exp: "Lùi thì từ 'cannot' sang 'couldn't'." },
+          { num: 26, q: "The police officer asked the witness, “Where did you see the suspect?”\nThe police officer asked the witness where he ______ the suspect.", opts: { A: "sees", B: "had seen", C: "has seen", D: "did see" }, ans: "B", exp: "Câu hỏi gián tiếp lùi thì từ Past Simple (saw) sang Past Perfect (had seen)." },
+          { num: 27, q: "The doctor said to the patient, “Please avoid eating too much salt.”\nThe doctor advised the patient ______ too much salt.", opts: { A: "avoiding", B: "avoid", C: "to avoid", D: "avoided" }, ans: "C", exp: "Cấu trúc: advise someone to do something." },
+          { num: 28, q: "______ he had prepared carefully, he still felt nervous before the presentation.", opts: { A: "Because", B: "Although", C: "Therefore", D: "Despite" }, ans: "B", exp: "Although + mệnh đề chỉ sự nhượng bộ 'mặc dù'." },
+          { num: 29, q: "The restaurant was ______ crowded that we couldn’t find a table.", opts: { A: "such", B: "so", C: "too", D: "enough" }, ans: "B", exp: "Cấu trúc: so + adj (crowded) + that + clause." }
+        ],
+        part4: [
+          {
+            num: 30,
+            orig: "The road was extremely slippery. Several vehicles had accidents.",
+            hint: "such…that",
+            accepted: [
+              "it was such a slippery road that several vehicles had accidents"
+            ],
+            model: "It was such a slippery road that several vehicles had accidents.",
+            exp: "Dùng 'such + a/an + adj + danh từ số ít (a slippery road) + that + mệnh đề'."
+          },
+          {
+            num: 31,
+            orig: "Mark said, “I have already booked the hotel for our holiday.”",
+            hint: "said that",
+            accepted: [
+              "mark said that he had already booked the hotel for their holiday"
+            ],
+            model: "Mark said that he had already booked the hotel for their holiday.",
+            exp: "Lùi thì Present Perfect -> Past Perfect (had already booked), đổi 'our' -> 'their'."
+          },
+          {
+            num: 32,
+            orig: "The outdoor activity was cancelled. The strong wind caused it.",
+            hint: "because of",
+            accepted: [
+              "the outdoor activity was cancelled because of the strong wind",
+              "the outdoor activity was canceled because of the strong wind"
+            ],
+            model: "The outdoor activity was cancelled because of the strong wind.",
+            exp: "Dùng 'because of + cụm danh từ (the strong wind)'."
+          },
+          {
+            num: 33,
+            orig: "The woman is a successful businesswoman. I received valuable advice from her.",
+            hint: "from whom",
+            accepted: [
+              "the woman from whom i received valuable advice is a successful businesswoman"
+            ],
+            model: "The woman from whom I received valuable advice is a successful businesswoman.",
+            exp: "Giới từ 'from' đưa lên trước 'whom' thay thế cho 'her'."
+          },
+          {
+            num: 34,
+            orig: "The young man is my cousin. He is wearing a black jacket.",
+            hint: "who",
+            accepted: [
+              "the young man who is wearing a black jacket is my cousin"
+            ],
+            model: "The young man who is wearing a black jacket is my cousin.",
+            exp: "Dùng 'who' thay thế cho chủ ngữ chỉ người 'He'."
+          },
+          {
+            num: 35,
+            orig: "They installed security cameras. They wanted to protect the building.",
+            hint: "so as to",
+            accepted: [
+              "they installed security cameras so as to protect the building"
+            ],
+            model: "They installed security cameras so as to protect the building.",
+            exp: "Dùng 'so as to + V nguyên mẫu' để chỉ mục đích."
+          }
+        ]
+      },
+
+      10: {
+        id: 10,
+        label: "Đề số 10",
+        title: "ĐỀ KIỂM TRA SỐ 10 – NGỮ PHÁP TIẾNG ANH",
+        notes: [
+          "Câu 11 (Part II): Cấu trúc truyền khiến 'have someone do something' dùng động từ nguyên mẫu 'prepare'.",
+          "Câu 29 (Part III): 'such + a/an + adj + noun + that' -> 'such a wonderful performance that...'."
+        ],
+        part1: {
+          items: [
+            { num: 1, a: "The kitchen is extremely messy.", ans: "C", exp: "Clean it up: dọn dẹp sạch sẽ nhà bếp." },
+            { num: 2, a: "Your friend has arrived at the airport.", ans: "D", exp: "Pick her up: đón cô ấy ở sân bay." },
+            { num: 3, a: "These shoes are uncomfortable.", ans: "F", exp: "Take them off: cởi giày ra." },
+            { num: 4, a: "The news was difficult to believe.", ans: "A", exp: "Take it in: tiếp nhận, hiểu/thấm thông tin." },
+            { num: 5, a: "The company needs more employees.", ans: "G", exp: "Take them on: tuyển dụng thêm nhân viên." },
+            { num: 6, a: "The business has been losing money.", ans: "E", exp: "Turn it around: xoay chuyển tình hình kinh doanh." },
+            { num: 7, a: "The workers need protective clothing.", ans: "B", exp: "Put them on: mặc đồ bảo hộ vào." },
+            { num: 8, a: "The old company has been sold to another owner.", ans: "H", exp: "Take it over: tiếp quản công ty." }
+          ],
+          colB: [
+            { key: "A", text: "Take it in." },
+            { key: "B", text: "Put them on." },
+            { key: "C", text: "Clean it up." },
+            { key: "D", text: "Pick her up." },
+            { key: "E", text: "Turn it around." },
+            { key: "F", text: "Take them off." },
+            { key: "G", text: "Take them on." },
+            { key: "H", text: "Take it over." }
+          ]
+        },
+        part2: [
+          { num: 9, before: "My teacher advised me", verb: "revise", after: "all the grammar topics before the examination.", accepted: ["to revise"], exp: "Cấu trúc: advise someone to do something + to V." },
+          { num: 10, before: "She can’t stand", verb: "listen", after: "to loud music while studying.", accepted: ["listening"], exp: "Cấu trúc: can't stand + V-ing (không chịu nổi việc gì)." },
+          { num: 11, before: "The manager had his secretary", verb: "prepare", after: "the documents for the meeting.", accepted: ["prepare"], exp: "Cấu trúc: have someone do something + Bare V." },
+          { num: 12, before: "We decided", verb: "stay", after: "at a hotel near the beach.", accepted: ["to stay"], exp: "Cấu trúc: decide + to V." },
+          { num: 13, before: "I am accustomed to", verb: "work", after: "under pressure.", accepted: ["working"], exp: "Cấu trúc: be accustomed to + V-ing (quen với việc gì)." },
+          { num: 14, before: "The film was so sad that it made me", verb: "cry", after: ".", accepted: ["cry"], exp: "Cấu trúc chủ động: make someone do something + Bare V." },
+          { num: 15, before: "He offered", verb: "carry", after: "my suitcase to the railway station.", accepted: ["to carry"], exp: "Cấu trúc: offer + to V (đề nghị giúp làm gì)." },
+          { num: 16, before: "Would you prefer", verb: "study", after: "at home or in the library?", accepted: ["to study"], exp: "Cấu trúc: would prefer + to V." }
+        ],
+        part3: [
+          { num: 17, q: "The students must finish their assignments ______ Friday afternoon.", opts: { A: "until", B: "by", C: "since", D: "during" }, ans: "B", exp: "Dùng 'by' để chỉ hạn chót: trước hoặc vào chiều thứ Sáu." },
+          { num: 18, q: "The small village is located ______ the two hills.", opts: { A: "among", B: "over", C: "between", D: "through" }, ans: "C", exp: "Nằm giữa hai ngọn đồi: located between the two hills." },
+          { num: 19, q: "I need to ______ my younger brother while my parents are away.", opts: { A: "look after", B: "look up", C: "look into", D: "look down" }, ans: "A", exp: "Look after: chăm sóc em trai." },
+          { num: 20, q: "The speech ______ by the guest speaker inspired many students.", opts: { A: "delivering", B: "delivered", C: "delivers", D: "deliver" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ bị động: 'delivered' (bài phát biểu được trình bày)." },
+          { num: 21, q: "The woman ______ works at the reception desk speaks four languages.", opts: { A: "whose", B: "whom", C: "who", D: "which" }, ans: "C", exp: "Đại từ quan hệ chỉ người làm chủ ngữ cho động từ 'works' là 'who'." },
+          { num: 22, q: "I will never forget the day ______ I graduated from college.", opts: { A: "where", B: "when", C: "why", D: "whose" }, ans: "B", exp: "Trạng từ quan hệ chỉ thời gian 'when' thay thế cho 'the day'." },
+          { num: 23, q: "The paintings ______ in the exhibition were created by local artists.", opts: { A: "displaying", B: "displayed", C: "display", D: "displays" }, ans: "B", exp: "Rút gọn mệnh đề quan hệ bị động: 'displayed' (các bức tranh được trưng bày)." },
+          { num: 24, q: "The person ______ I was waiting has finally arrived.", opts: { A: "for whom", B: "whose", C: "which", D: "where" }, ans: "A", exp: "Cụm 'wait for someone' -> 'for whom'." },
+          { num: 25, q: "David said, “I am going to start a new job next month.”\nDavid said that he ______ a new job the following month.", opts: { A: "is going to start", B: "was going to start", C: "will start", D: "has started" }, ans: "B", exp: "Lùi thì từ 'am going to start' sang 'was going to start'." },
+          { num: 26, q: "The teacher asked us, “Have you ever visited Singapore?”\nThe teacher asked us whether we ______ Singapore.", opts: { A: "ever visited", B: "have ever visited", C: "had ever visited", D: "will ever visit" }, ans: "C", exp: "Lùi thì từ Present Perfect (have ever visited) sang Past Perfect (had ever visited)." },
+          { num: 27, q: "The mother said to her daughter, “Please don’t stay up late.”\nThe mother asked her daughter ______ up late.", opts: { A: "not staying", B: "not stay", C: "not to stay", D: "don’t stay" }, ans: "C", exp: "Cấu trúc: ask someone not to do something." },
+          { num: 28, q: "You should take a taxi ______ you might miss your flight.", opts: { A: "although", B: "otherwise", C: "because", D: "despite" }, ans: "B", exp: "Otherwise: nếu không thì (chỉ hậu quả nếu không làm điều vừa nêu)." },
+          { num: 29, q: "It was ______ a wonderful performance that the audience gave the actors a standing ovation.", opts: { A: "so", B: "such", C: "too", D: "enough" }, ans: "B", exp: "Cấu trúc: such + a/an + adj + danh từ số ít (a wonderful performance) + that." }
+        ],
+        part4: [
+          {
+            num: 30,
+            orig: "The box was very large. It couldn’t fit through the doorway.",
+            hint: "too…to",
+            accepted: [
+              "the box was too large to fit through the doorway"
+            ],
+            model: "The box was too large to fit through the doorway.",
+            exp: "Cấu trúc: too + adj (large) + to V."
+          },
+          {
+            num: 31,
+            orig: "Alice said, “I haven’t finished reading this novel.”",
+            hint: "said that",
+            accepted: [
+              "alice said that she hadn't finished reading that novel",
+              "alice said that she had not finished reading that novel"
+            ],
+            model: "Alice said that she hadn’t finished reading that novel.",
+            exp: "Lùi thì Present Perfect -> Past Perfect (hadn't finished), đổi 'this' -> 'that'."
+          },
+          {
+            num: 32,
+            orig: "He missed the train. There was heavy traffic on the way to the station.",
+            hint: "because of",
+            accepted: [
+              "he missed the train because of the heavy traffic on the way to the station"
+            ],
+            model: "He missed the train because of the heavy traffic on the way to the station.",
+            exp: "Dùng 'because of + cụm danh từ (the heavy traffic on the way to the station)'."
+          },
+          {
+            num: 33,
+            orig: "The student is very intelligent. The professor gave a scholarship to him.",
+            hint: "to whom",
+            accepted: [
+              "the student to whom the professor gave a scholarship is very intelligent"
+            ],
+            model: "The student to whom the professor gave a scholarship is very intelligent.",
+            exp: "Giới từ 'to' đưa lên trước 'whom' thay thế cho 'him'."
+          },
+          {
+            num: 34,
+            orig: "The children are members of the school football team. They are practising on the field.",
+            hint: "who",
+            accepted: [
+              "the children who are practising on the field are members of the school football team",
+              "the children who are practicing on the field are members of the school football team"
+            ],
+            model: "The children who are practising on the field are members of the school football team.",
+            exp: "Dùng 'who' thay thế cho chủ ngữ chỉ người 'They'."
+          },
+          {
+            num: 35,
+            orig: "She spoke loudly. She wanted everyone in the room to hear her.",
+            hint: "so that",
+            accepted: [
+              "she spoke loudly so that everyone in the room could hear her"
+            ],
+            model: "She spoke loudly so that everyone in the room could hear her.",
+            exp: "Mệnh đề chỉ mục đích: so that + S + could + V."
+          }
+        ]
+      }
+    };
+
+    const EXAM_ORDER = [3, 4, 5, 6, 8, 9, 10];
+    const INITIAL_SECONDS = 50 * 60;
+
+    // Application State
+    let currentExamId = 3;
+    let isGraded = false;
+    let remainingSeconds = INITIAL_SECONDS;
+    let timerInterval = null;
+
+    // Store answers per examId: { [examId]: { part1: {}, part2: {}, part3: {}, part4: {} } }
+    const answersByExam = {};
+    EXAM_ORDER.forEach((id) => {
+      answersByExam[id] = { part1: {}, part2: {}, part3: {}, part4: {} };
+    });
+
+    /**
+     * Normalizes user text for flexible comparison in Part II and Part IV.
+     */
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[.,!?;:"“”()]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function showNotification(msg, type = "info") {
+      const banner = document.getElementById("notification-banner");
+      const textEl = document.getElementById("notification-text");
+      banner.classList.remove(
+        "hidden",
+        "bg-indigo-50", "border-indigo-200", "text-indigo-900",
+        "bg-emerald-50", "border-emerald-200", "text-emerald-900",
+        "bg-amber-50", "border-amber-200", "text-amber-900"
+      );
+      if (type === "success") {
+        banner.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+      } else if (type === "warning") {
+        banner.classList.add("bg-amber-50", "border-amber-200", "text-amber-900");
+      } else {
+        banner.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-900");
+      }
+      textEl.textContent = msg;
+    }
+
+    function hideNotification() {
+      document.getElementById("notification-banner").classList.add("hidden");
+    }
+
+    function formatTime(secs) {
+      const safe = Math.max(0, secs);
+      const mins = Math.floor(safe / 60);
+      const rem = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      document.getElementById("timer-display").textContent = formatTime(remainingSeconds);
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        document.getElementById("timer-display").textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 300 && remainingSeconds > 0) {
+          document.getElementById("timer-box").classList.add("border-rose-300", "bg-rose-50", "text-rose-700");
+        }
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          showNotification("Đã hết thời gian làm bài 50 phút! Hệ thống tự động chấm điểm bài làm của bạn.", "warning");
+          gradeCurrentExam();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      remainingSeconds = INITIAL_SECONDS;
+      const box = document.getElementById("timer-box");
+      box.classList.remove("border-rose-300", "bg-rose-50", "text-rose-700");
+      startTimer();
+    }
+
+    function isQuestionAnswered(examId, qNum) {
+      const state = answersByExam[examId];
+      if (qNum >= 1 && qNum <= 8) return Boolean(state.part1[qNum]);
+      if (qNum >= 9 && qNum <= 16) return Boolean((state.part2[qNum] || "").trim());
+      if (qNum >= 17 && qNum <= 29) return Boolean(state.part3[qNum]);
+      if (qNum >= 30 && qNum <= 35) return Boolean((state.part4[qNum] || "").trim());
+      return false;
+    }
+
+    function checkQuestionCorrect(exam, qNum) {
+      const state = answersByExam[exam.id];
+      if (qNum >= 1 && qNum <= 8) {
+        const item = exam.part1.items.find((i) => i.num === qNum);
+        return (state.part1[qNum] || "") === item.ans;
+      }
+      if (qNum >= 9 && qNum <= 16) {
+        const item = exam.part2.find((i) => i.num === qNum);
+        const userNorm = normalizeText(state.part2[qNum]);
+        return item.accepted.some((acc) => normalizeText(acc) === userNorm);
+      }
+      if (qNum >= 17 && qNum <= 29) {
+        const item = exam.part3.find((i) => i.num === qNum);
+        return (state.part3[qNum] || "") === item.ans;
+      }
+      if (qNum >= 30 && qNum <= 35) {
+        const item = exam.part4.find((i) => i.num === qNum);
+        const userNorm = normalizeText(state.part4[qNum]);
+        return item.accepted.some((acc) => normalizeText(acc) === userNorm);
+      }
+      return false;
+    }
+
+    function updateProgressUI() {
+      let answeredCount = 0;
+      for (let q = 1; q <= 35; q++) {
+        if (isQuestionAnswered(currentExamId, q)) answeredCount += 1;
+      }
+      document.getElementById("progress-badge").textContent = `Đã làm: ${answeredCount} / 35 câu`;
+
+      const exam = EXAMS_DATA[currentExamId];
+      const navContainer = document.getElementById("question-navigator");
+      navContainer.innerHTML = "";
+
+      for (let q = 1; q <= 35; q++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q;
+        btn.className = "h-8 rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center border ";
+
+        if (isGraded) {
+          const ok = checkQuestionCorrect(exam, q);
+          btn.className += ok
+            ? "bg-emerald-500 text-white border-emerald-600"
+            : "bg-rose-500 text-white border-rose-600";
+        } else if (isQuestionAnswered(currentExamId, q)) {
+          btn.className += "bg-indigo-600 text-white border-indigo-700";
+        } else {
+          btn.className += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        }
+
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(`question-${q}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+        navContainer.appendChild(btn);
+      }
+    }
+
+    function renderExamTabs() {
+      const tabsEl = document.getElementById("exam-tabs");
+      tabsEl.innerHTML = "";
+
+      EXAM_ORDER.forEach((id) => {
+        const exam = EXAMS_DATA[id];
+        const active = id === currentExamId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.textContent = exam.label;
+        btn.className = `px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+          active
+            ? "bg-indigo-600 text-white shadow-sm"
+            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        }`;
+        btn.addEventListener("click", () => switchExam(id));
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderExamContent() {
+      const exam = EXAMS_DATA[currentExamId];
+      const state = answersByExam[currentExamId];
+
+      document.getElementById("exam-title").textContent = exam.title;
+      document.getElementById("sidebar-exam-label").textContent = exam.label;
+
+      // Notes
+      const notesEl = document.getElementById("exam-notes-content");
+      notesEl.innerHTML = exam.notes.map((n) => `<p class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">${n}</p>`).join("");
+
+      // Render Part I
+      const p1ItemsEl = document.getElementById("part1-items");
+      const p1ColBEl = document.getElementById("part1-col-b");
+      p1ItemsEl.innerHTML = "";
+      p1ColBEl.innerHTML = "";
+
+      exam.part1.colB.forEach((opt) => {
+        const li = document.createElement("li");
+        li.className = "p-2.5 rounded-lg bg-white border border-slate-200 flex items-start gap-2.5";
+        li.innerHTML = `<span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 border border-indigo-200">${opt.key}</span><span>${opt.text}</span>`;
+        p1ColBEl.appendChild(li);
+      });
+
+      exam.part1.items.forEach((item) => {
+        const userVal = state.part1[item.num] || "";
+        const correct = isGraded && userVal === item.ans;
+        const card = document.createElement("div");
+        card.id = `question-${item.num}`;
+        let borderClass = "border-slate-200 bg-white";
+        if (isGraded) {
+          borderClass = correct ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40";
+        }
+
+        const optionsHtml = exam.part1.colB
+          .map((o) => `<option value="${o.key}" ${userVal === o.key ? "selected" : ""}>${o.key}</option>`)
+          .join("");
+
+        card.className = `p-3.5 rounded-xl border transition ${borderClass}`;
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-sm text-slate-800">
+              <span class="font-bold text-indigo-700 mr-1.5">${item.num}.</span>
+              <span>${item.a}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <label for="p1-q${item.num}" class="text-xs font-semibold text-slate-500">Đáp án:</label>
+              <select id="p1-q${item.num}" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                <option value="">-- Chọn --</option>
+                ${optionsHtml}
+              </select>
+            </div>
+          </div>
+          ${
+            isGraded
+              ? `<div class="mt-2.5 pt-2 border-t border-slate-200/70 text-xs ${correct ? "text-emerald-800" : "text-rose-800"}">
+                  <strong>Đáp án đúng: ${item.ans}</strong> — ${item.exp}
+                 </div>`
+              : ""
+          }
+        `;
+
+        card.querySelector("select").addEventListener("change", (e) => {
+          answersByExam[currentExamId].part1[item.num] = e.target.value;
+          updateProgressUI();
+        });
+
+        p1ItemsEl.appendChild(card);
+      });
+
+      // Render Part II
+      const p2El = document.getElementById("part2-items");
+      p2El.innerHTML = "";
+
+      exam.part2.forEach((item) => {
+        const userVal = state.part2[item.num] || "";
+        const correct = isGraded && checkQuestionCorrect(exam, item.num);
+        const row = document.createElement("div");
+        row.id = `question-${item.num}`;
+
+        let borderClass = "border-slate-200 bg-white";
+        if (isGraded) {
+          borderClass = correct ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40";
+        }
+
+        row.className = `p-3.5 sm:p-4 rounded-xl border transition ${borderClass}`;
+        row.innerHTML = `
+          <div class="text-sm sm:text-[15px] text-slate-800 leading-relaxed flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-indigo-700 mr-1">${item.num}.</span>
+            <span>${item.before}</span>
+            <input type="text" value="${userVal.replace(/"/g, "&quot;")}" placeholder="(${item.verb})" aria-label="Câu ${item.num}"
+              class="w-36 sm:w-44 px-3 py-1 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white text-sm font-semibold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <span class="text-xs font-medium text-slate-500">(${item.verb})</span>
+            <span>${item.after}</span>
+          </div>
+          ${
+            isGraded
+              ? `<div class="mt-2.5 pt-2 border-t border-slate-200/70 text-xs ${correct ? "text-emerald-800" : "text-rose-800"}">
+                  <strong>Đáp án chuẩn: ${item.accepted.join(" / ")}</strong> — ${item.exp}
+                 </div>`
+              : ""
+          }
+        `;
+
+        row.querySelector("input").addEventListener("input", (e) => {
+          answersByExam[currentExamId].part2[item.num] = e.target.value;
+          updateProgressUI();
+        });
+
+        p2El.appendChild(row);
+      });
+
+      // Render Part III
+      const p3El = document.getElementById("part3-items");
+      p3El.innerHTML = "";
+
+      exam.part3.forEach((item) => {
+        const userVal = state.part3[item.num] || "";
+        const correct = isGraded && userVal === item.ans;
+        const card = document.createElement("div");
+        card.id = `question-${item.num}`;
+
+        let borderClass = "border-slate-200 bg-white";
+        if (isGraded) {
+          borderClass = correct ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40";
+        }
+
+        const optsHtml = ["A", "B", "C", "D"]
+          .map((key) => {
+            const checked = userVal === key;
+            let optStyle = checked
+              ? "border-indigo-500 bg-indigo-50 text-indigo-950 font-semibold"
+              : "border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-slate-700";
+
+            if (isGraded) {
+              if (key === item.ans) {
+                optStyle = "border-emerald-500 bg-emerald-100/80 text-emerald-950 font-bold";
+              } else if (checked && key !== item.ans) {
+                optStyle = "border-rose-500 bg-rose-100/80 text-rose-950 font-semibold";
+              }
+            }
+
+            return `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border text-sm cursor-pointer transition ${optStyle}">
+                <input type="radio" name="p3-q${item.num}" value="${key}" ${checked ? "checked" : ""} class="accent-indigo-600 cursor-pointer" />
+                <span class="font-bold">${key}.</span>
+                <span>${item.opts[key]}</span>
+              </label>
+            `;
+          })
+          .join("");
+
+        card.className = `p-4 rounded-xl border transition ${borderClass}`;
+        card.innerHTML = `
+          <div class="text-sm sm:text-[15px] font-medium text-slate-900 whitespace-pre-line mb-3">
+            <span class="font-bold text-indigo-700 mr-1">${item.num}.</span>${item.q}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optsHtml}
+          </div>
+          ${
+            isGraded
+              ? `<div class="mt-3 pt-2.5 border-t border-slate-200/70 text-xs ${correct ? "text-emerald-800" : "text-rose-800"}">
+                  <strong>Đáp án đúng: ${item.ans}. ${item.opts[item.ans]}</strong> — ${item.exp}
+                 </div>`
+              : ""
+          }
+        `;
+
+        card.querySelectorAll(`input[name="p3-q${item.num}"]`).forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            answersByExam[currentExamId].part3[item.num] = e.target.value;
+            updateProgressUI();
+            if (!isGraded) renderExamContent();
+          });
+        });
+
+        p3El.appendChild(card);
+      });
+
+      // Render Part IV
+      const p4El = document.getElementById("part4-items");
+      p4El.innerHTML = "";
+
+      exam.part4.forEach((item) => {
+        const userVal = state.part4[item.num] || "";
+        const correct = isGraded && checkQuestionCorrect(exam, item.num);
+        const card = document.createElement("div");
+        card.id = `question-${item.num}`;
+
+        let borderClass = "border-slate-200 bg-white";
+        if (isGraded) {
+          borderClass = correct ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40";
+        }
+
+        card.className = `p-4 rounded-xl border transition ${borderClass}`;
+        card.innerHTML = `
+          <div class="text-sm sm:text-[15px] text-slate-900 mb-2">
+            <span class="font-bold text-indigo-700 mr-1">${item.num}.</span>
+            <span>${item.orig}</span>
+            <span class="ml-2 inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              (${item.hint})
+            </span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="text-slate-500 font-bold pt-2">→</span>
+            <input type="text" value="${userVal.replace(/"/g, "&quot;")}" placeholder="Viết lại câu hoàn chỉnh tại đây..." aria-label="Viết lại câu ${item.num}"
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          ${
+            isGraded
+              ? `<div class="mt-3 pt-2.5 border-t border-slate-200/70 text-xs space-y-1 ${correct ? "text-emerald-800" : "text-rose-800"}">
+                  <div><strong>Câu gợi ý chuẩn:</strong> ${item.model}</div>
+                  <div class="text-slate-600">${item.exp}</div>
+                 </div>`
+              : ""
+          }
+        `;
+
+        card.querySelector("input").addEventListener("input", (e) => {
+          answersByExam[currentExamId].part4[item.num] = e.target.value;
+          updateProgressUI();
+        });
+
+        p4El.appendChild(card);
+      });
+
+      updateProgressUI();
+    }
+
+    function gradeCurrentExam() {
+      const exam = EXAMS_DATA[currentExamId];
+      isGraded = true;
+
+      let p1Correct = 0;
+      for (let q = 1; q <= 8; q++) {
+        if (checkQuestionCorrect(exam, q)) p1Correct += 1;
+      }
+
+      let p2Correct = 0;
+      for (let q = 9; q <= 16; q++) {
+        if (checkQuestionCorrect(exam, q)) p2Correct += 1;
+      }
+
+      let p3Correct = 0;
+      for (let q = 17; q <= 29; q++) {
+        if (checkQuestionCorrect(exam, q)) p3Correct += 1;
+      }
+
+      let p4Correct = 0;
+      for (let q = 30; q <= 35; q++) {
+        if (checkQuestionCorrect(exam, q)) p4Correct += 1;
+      }
+
+      // Scale scores to exam weights: Part I = 2.0, Part II = 2.0, Part III = 3.0, Part IV = 3.0
+      const p1Score = Number(((p1Correct / 8) * 2.0).toFixed(2));
+      const p2Score = Number(((p2Correct / 8) * 2.0).toFixed(2));
+      const p3Score = Number(((p3Correct / 13) * 3.0).toFixed(2));
+      const p4Score = Number(((p4Correct / 6) * 3.0).toFixed(2));
+      const totalScore = Number((p1Score + p2Score + p3Score + p4Score).toFixed(2));
+
+      document.getElementById("score-card").classList.remove("hidden");
+      document.getElementById("total-score-text").textContent = `${totalScore.toFixed(2)} / 10.00`;
+      document.getElementById("part1-score").textContent = `${p1Score.toFixed(2)} / 2.0 (${p1Correct}/8)`;
+      document.getElementById("part2-score").textContent = `${p2Score.toFixed(2)} / 2.0 (${p2Correct}/8)`;
+      document.getElementById("part3-score").textContent = `${p3Score.toFixed(2)} / 3.0 (${p3Correct}/13)`;
+      document.getElementById("part4-score").textContent = `${p4Score.toFixed(2)} / 3.0 (${p4Correct}/6)`;
+
+      let comment = "Hãy xem lại phần giải thích từng câu để củng cố kiến thức ngữ pháp.";
+      if (totalScore >= 8.5) {
+        comment = "Rất tốt! Bạn nắm vững các cấu trúc trọng tâm trong đề thi.";
+      } else if (totalScore >= 6.5) {
+        comment = "Khá tốt! Chú ý thêm các cấu trúc động từ (Gerund/Infinitive) và mệnh đề quan hệ.";
+      }
+
+      document.getElementById("score-feedback").textContent =
+        `Số câu đúng: ${p1Correct + p2Correct + p3Correct + p4Correct} / 35 câu. ${comment}`;
+
+      renderExamContent();
+      showNotification(`Đã chấm điểm ${exam.label}: ${totalScore.toFixed(2)} / 10.00 điểm.`, "success");
+      document.getElementById("score-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetCurrentExam() {
+      answersByExam[currentExamId] = { part1: {}, part2: {}, part3: {}, part4: {} };
+      isGraded = false;
+      document.getElementById("score-card").classList.add("hidden");
+      hideNotification();
+      resetTimer();
+      renderExamContent();
+      showNotification(`Đã làm mới ${EXAMS_DATA[currentExamId].label}. Chúc bạn làm bài tốt!`, "info");
+    }
+
+    function switchExam(newExamId) {
+      if (newExamId === currentExamId) return;
+      currentExamId = newExamId;
+      isGraded = false;
+      document.getElementById("score-card").classList.add("hidden");
+      hideNotification();
+      resetTimer();
+      renderExamTabs();
+      renderExamContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bindEvents() {
+      document.getElementById("grade-exam-btn").addEventListener("click", gradeCurrentExam);
+      document.getElementById("bottom-grade-btn").addEventListener("click", gradeCurrentExam);
+      document.getElementById("reset-exam-btn").addEventListener("click", resetCurrentExam);
+      document.getElementById("bottom-reset-btn").addEventListener("click", resetCurrentExam);
+      document.getElementById("close-notification-btn").addEventListener("click", hideNotification);
+
+      const refPanel = document.getElementById("reference-panel");
+      document.getElementById("toggle-reference-btn").addEventListener("click", () => {
+        refPanel.classList.toggle("hidden");
+      });
+      document.getElementById("close-reference-btn").addEventListener("click", () => {
+        refPanel.classList.add("hidden");
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderExamTabs();
+      renderExamContent();
+      bindEvents();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
